@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="aisp_document_import_view_form" model="ir.ui.view">
+        <field name="name">aisp.document.import.form</field>
+        <field name="model">aisp.document.import</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="state" invisible="1"/>
+                <field name="ai_available" invisible="1"/>
+                <div invisible="state != 'upload'">
+                    <div class="alert alert-warning" role="alert" invisible="ai_available">
+                        Reading documents needs Claude. Add an API key in Settings &gt; AI Assistant.
+                    </div>
+                    <p class="text-muted">
+                        Upload a vendor quotation, proforma invoice or price list (PDF or photo). Claude reads the
+                        vendor and every line, matches them to your vendors and products, and prepares a draft RFQ
+                        for you to review.
+                    </p>
+                    <group>
+                        <field name="file" filename="filename"/>
+                        <field name="filename" invisible="1"/>
+                    </group>
+                </div>
+                <div invisible="state != 'review'">
+                    <group>
+                        <group>
+                            <field name="vendor_name"/>
+                            <field name="partner_id" required="state == 'review'"
+                                   context="{'res_partner_search_mode': 'supplier'}"/>
+                        </group>
+                        <group>
+                            <field name="partner_ref"/>
+                            <field name="date_document"/>
+                            <field name="currency_id"/>
+                        </group>
+                    </group>
+                    <field name="unmatched_count" invisible="1"/>
+                    <div class="alert alert-warning" role="alert" invisible="unmatched_count == 0">
+                        <field name="unmatched_count" class="fw-bold"/> line(s) were not matched to a product.
+                        Choose the product, or leave it empty to skip the line.
+                    </div>
+                    <field name="line_ids">
+                        <list editable="bottom" decoration-warning="not product_id">
+                            <field name="product_code" optional="show"/>
+                            <field name="description"/>
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="price_unit"/>
+                            <field name="discount" optional="show"/>
+                        </list>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_extract" type="object" string="Read Document" class="btn-primary"
+                            icon="fa-magic" invisible="state != 'upload' or not ai_available"/>
+                    <button name="action_create_rfq" type="object" string="Create Draft RFQ" class="btn-primary"
+                            invisible="state != 'review'"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_aisp_document_import" model="ir.actions.act_window">
+        <field name="name">Read Vendor Document</field>
+        <field name="res_model">aisp.document.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

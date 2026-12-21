@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_aisp" model="ir.ui.view">
+        <field name="name">res.partner.form.aisp</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']" position="after">
+                <page name="aisp_insights" string="AI Insights" groups="ai_sales_purchase_assistant.group_aisp_user"
+                      invisible="not aisp_scored_at">
+                    <group>
+                        <group string="Customer" invisible="not aisp_segment">
+                            <field name="aisp_segment" widget="badge"/>
+                            <field name="aisp_rfm"/>
+                            <field name="aisp_recency"/>
+                            <field name="aisp_frequency"/>
+                            <field name="aisp_monetary"/>
+                            <field name="aisp_churn_risk" widget="progressbar"/>
+                            <field name="aisp_avg_interval"/>
+                            <field name="aisp_next_order_date"/>
+                        </group>
+                        <group string="Payment">
+                            <field name="aisp_payment_risk" widget="badge" decoration-success="aisp_payment_risk == 'low'"
+                                   decoration-warning="aisp_payment_risk == 'medium'"
+                                   decoration-danger="aisp_payment_risk == 'high'"/>
+                            <field name="aisp_overdue_amount"/>
+                            <field name="aisp_overdue_days"/>
+                        </group>
+                        <group string="Vendor" invisible="not aisp_vendor_grade">
+                            <field name="aisp_vendor_grade" widget="badge"/>
+                            <field name="aisp_vendor_score" widget="progressbar"/>
+                        </group>
+                        <group>
+                            <field name="aisp_scored_at"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_partner_view_form_aisp_insights" model="ir.ui.view">
+        <field name="name">res.partner.form.aisp.insights</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Customer Insights" create="0" edit="0">
+                <sheet>
+                    <div class="oe_title"><h2><field name="name" readonly="1"/></h2></div>
+                    <group>
+                        <group>
+                            <field name="aisp_segment" widget="badge"/>
+                            <field name="aisp_rfm"/>
+                            <field name="aisp_churn_risk" widget="progressbar"/>
+                            <field name="aisp_next_order_date"/>
+                        </group>
+                        <group>
+                            <field name="aisp_monetary"/>
+                            <field name="aisp_frequency"/>
+                            <field name="aisp_payment_risk" widget="badge"/>
+                            <field name="aisp_overdue_amount"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="res_partner_view_list_aisp_customers" model="ir.ui.view">
+        <field name="name">res.partner.list.aisp.customers</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="aisp_churn_risk &gt;= 60" string="Customer Intelligence">
+                <field name="display_name" string="Customer"/>
+                <field name="aisp_segment" widget="badge" decoration-success="aisp_segment in ('champion', 'loyal')"
+                       decoration-info="aisp_segment in ('new', 'potential')"
+                       decoration-warning="aisp_segment in ('need_attention', 'at_risk')"
+                       decoration-danger="aisp_segment in ('hibernating', 'lost')"/>
+                <field name="aisp_rfm"/>
+                <field name="aisp_recency"/>
+                <field name="aisp_frequency"/>
+                <field name="aisp_monetary" sum="Total"/>
+                <field name="aisp_churn_risk" widget="progressbar"/>
+                <field name="aisp_next_order_date" optional="show"/>
+                <field name="aisp_payment_risk" widget="badge" optional="show"
+                       decoration-warning="aisp_payment_risk == 'medium'" decoration-danger="aisp_payment_risk == 'high'"/>
+                <field name="aisp_overdue_amount" optional="show" sum="Total"/>
+                <field name="user_id" optional="hide" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+    </record>
+    <record id="res_partner_view_search_aisp_customers" model="ir.ui.view">
+        <field name="name">res.partner.search.aisp.customers</field>
+        <field name="model">res.partner</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="user_id"/>
+                <filter name="high_churn" string="High Churn Risk" domain="[('aisp_churn_risk', '&gt;=', 60), ('aisp_frequency', '&gt;', 0)]"/>
+                <filter name="champions" string="Champions &amp; Loyal" domain="[('aisp_segment', 'in', ('champion', 'loyal'))]"/>
+                <filter name="due" string="Due to Order (14 days)"
+                        domain="[('aisp_next_order_date', '&lt;=', (context_today() + relativedelta(days=14)).strftime('%Y-%m-%d')), ('aisp_next_order_date', '&gt;=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d')), ('aisp_frequency', '&gt;=', 2)]"/>
+                <filter name="pay_risk" string="High Payment Risk" domain="[('aisp_payment_risk', '=', 'high')]"/>
+                <separator/>
+                <filter name="group_segment" string="Segment" context="{'group_by': 'aisp_segment'}"/>
+                <filter name="group_user" string="Salesperson" context="{'group_by': 'user_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_aisp_customer_intel" model="ir.actions.act_window">
+        <field name="name">Customer Intelligence</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('aisp_segment', '!=', False)]</field>
+        <field name="search_view_id" ref="res_partner_view_search_aisp_customers"/>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('res_partner_view_list_aisp_customers')}), (0, 0, {'view_mode': 'form', 'view_id': ref('base.view_partner_form')})]"/>
+        <field name="context">{'search_default_group_segment': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No customer analysis yet</p>
+            <p>Customers are segmented every night (RFM) from confirmed sales orders.</p>
+        </field>
+    </record>
+</odoo>

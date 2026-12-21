@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ai_sales_purchase_assistant.Chat">
+        <div class="o_action o_aisp_chat_action">
+        <Layout display="{ controlPanel: {} }">
+            <t t-set-slot="layout-buttons">
+                <button class="btn btn-primary" t-on-click="() => this.newConversation()">
+                    <i class="fa fa-plus me-1"/>New conversation
+                </button>
+            </t>
+            <div class="o_aisp_chat" t-if="state.data">
+                <aside class="o_aisp_chat_side">
+                    <div class="o_aisp_chat_side_title">Conversations</div>
+                    <div t-foreach="state.data.conversations" t-as="c" t-key="c.id"
+                         t-attf-class="o_aisp_conv #{c.id === state.conversationId ? 'active' : ''}"
+                         t-on-click="() => this.openConversation(c.id)">
+                        <i class="fa fa-comment-o"/>
+                        <span t-esc="c.name"/>
+                        <button class="o_aisp_conv_del" title="Delete"
+                                t-on-click.stop="() => this.deleteConversation(c.id)"><i class="fa fa-trash-o"/></button>
+                    </div>
+                    <p t-if="!state.data.conversations.length" class="text-muted small px-2">No conversations yet.</p>
+                </aside>
+                <main class="o_aisp_chat_main">
+                    <div t-if="!state.data.status.available" class="o_aisp_chat_banner">
+                        <i class="fa fa-info-circle"/>
+                        <span t-if="!state.data.status.sdk">
+                            Local analytics mode: the server is missing the Python package "anthropic".
+                        </span>
+                        <span t-elif="!state.data.status.key">
+                            Local analytics mode: no Claude API key is set yet.
+                        </span>
+                        <span t-else="">Local analytics mode: Claude AI is switched off.</span>
+                        <a t-if="state.data.is_admin" href="#" t-on-click.prevent="openSettings">Open settings</a>
+                    </div>
+                    <div class="o_aisp_chat_list" t-ref="list" t-on-click="onBodyClick">
+                        <div t-if="!state.messages.length and !state.pending" class="o_aisp_chat_welcome">
+                            <div class="o_aisp_chat_logo"><i class="fa fa-magic"/></div>
+                            <div class="o_aisp_md" t-out="state.data.greeting"/>
+                            <div class="o_aisp_chat_suggestions">
+                                <button t-foreach="suggestions" t-as="s" t-key="s_index" class="o_aisp_suggestion"
+                                        t-on-click="() => this.useSuggestion(s)" t-esc="s"/>
+                            </div>
+                        </div>
+                        <t t-foreach="state.messages" t-as="m" t-key="m.id">
+                            <div t-if="m.role === 'user'" class="o_aisp_msg o_aisp_msg_user">
+                                <div class="o_aisp_bubble" t-esc="m.text"/>
+                            </div>
+                            <div t-elif="m.role === 'tool'" t-attf-class="o_aisp_msg_tool #{m.is_error ? 'o_aisp_tool_error' : ''}">
+                                <i t-attf-class="fa #{m.is_error ? 'fa-exclamation-triangle' : m.record ? 'fa-file-text-o' : 'fa-check-circle'}"/>
+                                <span t-esc="toolLabel(m.tool)"/>
+                                <a t-if="m.record" href="#" t-on-click.prevent="() => this.openRecord(m.record)" t-esc="m.record.name"/>
+                            </div>
+                            <div t-else="" class="o_aisp_msg o_aisp_msg_bot">
+                                <div class="o_aisp_avatar"><i class="fa fa-magic"/></div>
+                                <div t-attf-class="o_aisp_bubble o_aisp_md #{m.is_offline ? 'o_aisp_offline' : ''}" t-out="m.html"/>
+                            </div>
+                        </t>
+                        <t t-if="state.pending">
+                            <div class="o_aisp_msg o_aisp_msg_user"><div class="o_aisp_bubble" t-esc="state.pending"/></div>
+                            <div class="o_aisp_msg o_aisp_msg_bot">
+                                <div class="o_aisp_avatar"><i class="fa fa-magic"/></div>
+                                <div class="o_aisp_bubble o_aisp_typing"><span/><span/><span/></div>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="o_aisp_chat_input">
+                        <textarea t-ref="input" rows="1" t-model="state.text" t-on-keydown="onKeydown"
+                                  t-att-disabled="state.sending"
+                                  placeholder="Ask about sales, purchases, stock, customers or vendors… (Shift+Enter for a new line)"/>
+                        <button class="btn btn-primary" t-on-click="() => this.send()"
+                                t-att-disabled="state.sending or !state.text.trim()" title="Send">
+                            <i t-attf-class="fa #{state.sending ? 'fa-circle-o-notch fa-spin' : 'fa-paper-plane'}"/>
+                        </button>
+                    </div>
+                    <div class="o_aisp_chat_hint">
+                        Answers use only the data you are allowed to see. The assistant only creates drafts; you confirm them.
+                    </div>
+                </main>
+            </div>
+        </Layout>
+        </div>
+    </t>
+</templates>

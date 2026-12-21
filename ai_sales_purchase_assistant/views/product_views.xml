@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_aisp" model="ir.ui.view">
+        <field name="name">product.template.form.aisp</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='description_sale']" position="before">
+                <div colspan="2" class="mb-2" groups="ai_sales_purchase_assistant.group_aisp_user">
+                    <button name="action_aisp_generate_description" type="object" class="btn btn-secondary btn-sm"
+                            icon="fa-magic" string="Write with AI"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

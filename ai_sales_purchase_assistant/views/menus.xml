@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_aisp_root" name="AI Assistant" web_icon="ai_sales_purchase_assistant,static/description/icon.png"
+              groups="group_aisp_user" sequence="8" action="action_aisp_dashboard"/>
+
+    <menuitem id="menu_aisp_dashboard" name="Dashboard" parent="menu_aisp_root" action="action_aisp_dashboard" sequence="1"/>
+    <menuitem id="menu_aisp_chat" name="Ask the Assistant" parent="menu_aisp_root" action="action_aisp_chat" sequence="2"/>
+
+    <menuitem id="menu_aisp_sales" name="Sales" parent="menu_aisp_root" sequence="10"
+              groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_aisp_customer_intel" name="Customer Intelligence" parent="menu_aisp_sales"
+              action="action_aisp_customer_intel" sequence="1"/>
+    <menuitem id="menu_aisp_affinity" name="Bought Together" parent="menu_aisp_sales"
+              action="action_aisp_product_affinity" sequence="2"/>
+
+    <menuitem id="menu_aisp_purchase" name="Purchasing" parent="menu_aisp_root" sequence="20"
+              groups="purchase.group_purchase_user"/>
+    <menuitem id="menu_aisp_forecast" name="Smart Reordering" parent="menu_aisp_purchase"
+              action="action_aisp_demand_forecast" sequence="1"/>
+    <menuitem id="menu_aisp_vendor_score" name="Vendor Scorecard" parent="menu_aisp_purchase"
+              action="action_aisp_vendor_score" sequence="2"/>
+    <menuitem id="menu_aisp_document_import" name="Read Vendor Document" parent="menu_aisp_purchase"
+              action="action_aisp_document_import" sequence="3"/>
+
+    <menuitem id="menu_aisp_config" name="Configuration" parent="menu_aisp_root" sequence="90"
+              groups="group_aisp_manager"/>
+    <menuitem id="menu_aisp_settings" name="Settings" parent="menu_aisp_config" action="action_aisp_settings"
+              sequence="1" groups="base.group_system"/>
+    <menuitem id="menu_aisp_conversations" name="Conversations" parent="menu_aisp_config"
+              action="action_aisp_conversation" sequence="2"/>
+    <menuitem id="menu_aisp_log" name="AI Usage &amp; Cost" parent="menu_aisp_config" action="action_aisp_ai_log"
+              sequence="3"/>
+
+    <!-- Shortcuts inside the standard apps -->
+    <menuitem id="menu_aisp_sale_reporting" name="AI Customer Intelligence" parent="sale.menu_sale_report"
+              action="action_aisp_customer_intel" sequence="90"/>
+    <menuitem id="menu_aisp_purchase_reorder" name="AI Smart Reordering" parent="purchase.menu_procurement_management"
+              action="action_aisp_demand_forecast" sequence="90"/>
+</odoo>

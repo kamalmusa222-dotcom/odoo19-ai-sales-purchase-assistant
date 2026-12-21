@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="aisp_text_wizard_view_form" model="ir.ui.view">
+        <field name="name">aisp.text.wizard.form</field>
+        <field name="model">aisp.text.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="mode" invisible="1"/>
+                <field name="ai_available" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="ai_available">
+                    Claude is not configured, so a ready-made template is shown. Add an API key in
+                    Settings &gt; AI Assistant to write it with AI.
+                </div>
+                <group>
+                    <group>
+                        <field name="language"/>
+                        <field name="tone"/>
+                    </group>
+                    <group>
+                        <field name="instructions" placeholder="e.g. mention the 5% discount until Thursday"/>
+                        <field name="source" widget="badge" invisible="not source"/>
+                    </group>
+                </group>
+                <div class="d-flex gap-2 mb-3">
+                    <button name="action_generate" type="object" string="Write with AI" icon="fa-magic"
+                            class="btn-primary" invisible="not ai_available"/>
+                    <button name="action_template" type="object" string="Use template" class="btn-secondary"/>
+                </div>
+                <group>
+                    <field name="subject" string="Subject" invisible="mode != 'email'"/>
+                    <field name="subject" string="Tagline" invisible="mode != 'description'"/>
+                </group>
+                <field name="body" options="{'height': 260}"/>
+                <footer>
+                    <button name="action_apply" type="object" string="Send to Customer" class="btn-primary"
+                            invisible="mode != 'email'" confirm="Send this e-mail to the customer now?"/>
+                    <button name="action_insert_note" type="object" string="Save as Note" class="btn-secondary"
+                            invisible="mode != 'email'"/>
+                    <button name="action_apply" type="object" string="Save as Sales Description" class="btn-primary"
+                            invisible="mode != 'description'"/>
+                    <button special="cancel" string="Discard" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

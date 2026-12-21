@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_aisp_conversation_user,aisp.conversation user,model_aisp_conversation,group_aisp_user,1,1,1,1
+access_aisp_message_user,aisp.message user,model_aisp_message,group_aisp_user,1,0,0,0
+access_aisp_message_manager,aisp.message manager,model_aisp_message,group_aisp_manager,1,1,1,1
+access_aisp_ai_log_manager,aisp.ai.log manager,model_aisp_ai_log,group_aisp_manager,1,0,0,1
+access_aisp_forecast_user,aisp.demand.forecast user,model_aisp_demand_forecast,group_aisp_user,1,0,0,0
+access_aisp_forecast_manager,aisp.demand.forecast manager,model_aisp_demand_forecast,group_aisp_manager,1,1,1,1
+access_aisp_vendor_score_user,aisp.vendor.score user,model_aisp_vendor_score,group_aisp_user,1,0,0,0
+access_aisp_vendor_score_manager,aisp.vendor.score manager,model_aisp_vendor_score,group_aisp_manager,1,1,1,1
+access_aisp_affinity_user,aisp.product.affinity user,model_aisp_product_affinity,group_aisp_user,1,0,0,0
+access_aisp_affinity_manager,aisp.product.affinity manager,model_aisp_product_affinity,group_aisp_manager,1,1,1,1
+access_aisp_upsell_wizard,aisp.upsell.wizard,model_aisp_upsell_wizard,sales_team.group_sale_salesman,1,1,1,1
+access_aisp_upsell_wizard_line,aisp.upsell.wizard.line,model_aisp_upsell_wizard_line,sales_team.group_sale_salesman,1,1,1,1
+access_aisp_text_wizard,aisp.text.wizard,model_aisp_text_wizard,group_aisp_user,1,1,1,1
+access_aisp_document_import,aisp.document.import,model_aisp_document_import,purchase.group_purchase_user,1,1,1,1
+access_aisp_document_import_line,aisp.document.import.line,model_aisp_document_import_line,purchase.group_purchase_user,1,1,1,1

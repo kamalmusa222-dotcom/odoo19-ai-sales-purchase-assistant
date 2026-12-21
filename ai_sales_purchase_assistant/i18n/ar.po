@@ -1,0 +1,2692 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ai_sales_purchase_assistant
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261018\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 10:59+0000\n"
+"PO-Revision-Date: 2026-12-21 10:59+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_dashboard.py:0
+msgid ""
+"%(n)s customers are at high risk of churning (%(amount)s revenue in the last"
+" 12 months)."
+msgstr "%(n)s عميلاً معرضون بشدة لخطر التوقف عن الشراء (إيراداتهم %(amount)s خلال آخر 12 شهراً)."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_upsell_wizard.py:0
+msgid "%(pct)s%% of customers who bought %(src)s also bought it"
+msgstr "%(pct)s%% من العملاء الذين اشتروا %(src)s اشتروه أيضاً"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_dashboard.py:0
+msgid "%s open purchase lines are priced well above their 12-month average."
+msgstr "%s بند شراء مفتوح بسعر أعلى بكثير من متوسط آخر 12 شهراً."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_dashboard.py:0
+msgid "%s products are expected to run out within 7 days."
+msgstr "من المتوقع نفاد %s منتج خلال 7 أيام."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_dashboard.py:0
+msgid ""
+"%s products are overstocked: consider a promotion or pausing purchases."
+msgstr "%s منتج مخزونه زائد: فكّر في عرض ترويجي أو إيقاف الشراء مؤقتاً."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_conversation.py:0
+msgid "(no answer)"
+msgstr "(لا توجد إجابة)"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.purchase_order_view_form_aisp
+msgid "12m Avg."
+msgstr "متوسط 12 شهراً"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_demand_forecast__days_of_cover
+msgid "9999 = no demand."
+msgstr "9999 = لا يوجد طلب."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.sale_order_view_form_aisp
+msgid ""
+"<i class=\"fa fa-exclamation-triangle\" title=\"Payment risk\"/>\n"
+"                    <span>High payment risk: this customer has overdue invoices of</span>"
+msgstr "<i class=\"fa fa-exclamation-triangle\" title=\"مخاطر السداد\"/>\n                    <span>مخاطر سداد مرتفعة: لدى هذا العميل فواتير متأخرة بقيمة</span>"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.sale_order_view_form_aisp
+msgid ""
+"<i class=\"fa fa-heartbeat\" title=\"Churn risk\"/>\n"
+"                    <span>This customer is at risk of churning (</span>"
+msgstr "<i class=\"fa fa-heartbeat\" title=\"خطر فقد العميل\"/>\n                    <span>هذا العميل معرض لخطر التوقف عن الشراء (</span>"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.purchase_order_view_form_aisp
+msgid "<i class=\"fa fa-line-chart\" title=\"Price alert\"/>"
+msgstr "<i class=\"fa fa-line-chart\" title=\"تنبيه سعر\"/>"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.sale_order_view_form_aisp
+msgid "<span>%). Consider a special offer.</span>"
+msgstr "<span>%). فكّر في تقديم عرض خاص.</span>"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.purchase_order_view_form_aisp
+msgid ""
+"<span>line(s) are priced well above the 12-month average for the "
+"product.</span>"
+msgstr "<span>بند (بنود) بسعر أعلى بكثير من متوسط آخر 12 شهراً للمنتج.</span>"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_vendor_grade__a
+msgid "A"
+msgstr "A"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_vendor_score__grade__a
+msgid "A - Excellent"
+msgstr "A - ممتاز"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_tools.py:0
+#: model:ir.actions.client,name:ai_sales_purchase_assistant.action_aisp_chat
+#: model:ir.module.category,name:ai_sales_purchase_assistant.module_category_aisp
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_root
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "AI Assistant"
+msgstr "المساعد الذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_conversation
+msgid "AI Assistant Conversation"
+msgstr "محادثة المساعد الذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_message
+msgid "AI Assistant Message"
+msgstr "رسالة المساعد الذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_tools
+msgid "AI Assistant Tools"
+msgstr "أدوات المساعد الذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.actions.server,name:ai_sales_purchase_assistant.ir_cron_aisp_refresh_ir_actions_server
+msgid ""
+"AI Assistant: refresh analytics (forecast, vendor scores, customer RFM, "
+"affinities)"
+msgstr "المساعد الذكي: تحديث التحليلات (التنبؤ، تقييم الموردين، تقسيم العملاء، المنتجات المرتبطة)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_upsell_wizard_line
+msgid "AI Cross-sell Suggestion"
+msgstr "اقتراح بيع إضافي ذكي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/sale_order.py:0
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_upsell_wizard
+msgid "AI Cross-sell Suggestions"
+msgstr "اقتراحات البيع الإضافي الذكية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_sale_reporting
+msgid "AI Customer Intelligence"
+msgstr "تحليل العملاء الذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.actions.client,name:ai_sales_purchase_assistant.action_aisp_dashboard
+msgid "AI Dashboard"
+msgstr "لوحة التحكم الذكية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_demand_forecast
+msgid "AI Demand Forecast & Reorder Suggestion"
+msgstr "التنبؤ الذكي بالطلب واقتراح إعادة الطلب"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.sale_order_view_form_aisp
+msgid "AI E-mail"
+msgstr "بريد ذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_document_import_line
+msgid "AI Extracted Document Line"
+msgstr "بند مستخرج من المستند"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_text_wizard.py:0
+msgid "AI Follow-up E-mail"
+msgstr "بريد متابعة ذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_form_aisp
+msgid "AI Insights"
+msgstr "تحليلات ذكية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_product_affinity
+msgid "AI Product Affinity (bought together)"
+msgstr "ارتباط المنتجات (تُشترى معاً)"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_text_wizard.py:0
+msgid "AI Product Description"
+msgstr "وصف منتج ذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_ai_log
+msgid "AI Request Log"
+msgstr "سجل طلبات الذكاء الاصطناعي"
+
+#. module: ai_sales_purchase_assistant
+#: model:res.groups.privilege,name:ai_sales_purchase_assistant.res_groups_privilege_aisp
+msgid "AI Sales & Purchase Assistant"
+msgstr "مساعد المبيعات والمشتريات الذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_dashboard
+msgid "AI Sales & Purchase Dashboard"
+msgstr "لوحة المبيعات والمشتريات الذكية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_purchase_reorder
+msgid "AI Smart Reordering"
+msgstr "إعادة الطلب الذكية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_sale_order__aisp_suggestion_count
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.sale_order_view_form_aisp
+msgid "AI Suggestions"
+msgstr "اقتراحات ذكية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.actions.act_window,name:ai_sales_purchase_assistant.action_aisp_ai_log
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_log
+msgid "AI Usage & Cost"
+msgstr "استخدام وتكلفة الذكاء الاصطناعي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_document_import
+msgid "AI Vendor Document Reader"
+msgstr "قارئ مستندات الموردين الذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_vendor_score
+msgid "AI Vendor Scorecard"
+msgstr "تقييم الموردين الذكي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_text_wizard.py:0
+msgid "AI Writing"
+msgstr "الكتابة الذكية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_text_wizard
+msgid "AI Writing Assistant"
+msgstr "مساعد الكتابة الذكي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_document_import.py:0
+msgid "AI document reader"
+msgstr "قارئ المستندات الذكي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_forecast.py:0
+msgid "AI reorder suggestion"
+msgstr "اقتراح إعادة طلب ذكي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__api_messages
+msgid "API History"
+msgstr "سجل واجهة API"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_vendor_score_view_search
+msgid "Above Market Price"
+msgstr "أعلى من سعر السوق"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__selected
+msgid "Add"
+msgstr "إضافة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Add a Claude API key in Settings to enable the AI features"
+msgstr "أضف مفتاح Claude API في الإعدادات لتفعيل ميزات الذكاء الاصطناعي"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_upsell_wizard_view_form
+msgid "Add to Quotation"
+msgstr "إضافة إلى عرض السعر"
+
+#. module: ai_sales_purchase_assistant
+#: model:res.groups,name:ai_sales_purchase_assistant.group_aisp_manager
+msgid "Administrator"
+msgstr "مدير"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__ai_available
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__ai_available
+msgid "Ai Available"
+msgstr "الذكاء الاصطناعي متاح"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_sdk_installed
+msgid "Aisp Sdk Installed"
+msgstr "مكتبة anthropic مثبتة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "All"
+msgstr "الكل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_scored_at
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_scored_at
+msgid "Analysed On"
+msgstr "تاريخ التحليل"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Analysing the customer"
+msgstr "تحليل العميل"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Analytics computed on"
+msgstr "حُسبت التحليلات في"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/res_config_settings.py:0
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+msgid "Analytics recalculated."
+msgstr "تمت إعادة حساب التحليلات."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid ""
+"Answers use only the data you are allowed to see. The assistant only creates"
+" drafts; you confirm them."
+msgstr "تعتمد الإجابات فقط على البيانات المسموح لك برؤيتها. ينشئ المساعد مسودات فقط، وأنت من يؤكدها."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__language__ar
+msgid "Arabic"
+msgstr "العربية"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Ask"
+msgstr "اسأل"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid ""
+"Ask about sales, purchases, stock, customers or vendors… (Shift+Enter for a "
+"new line)"
+msgstr "اسأل عن المبيعات أو المشتريات أو المخزون أو العملاء أو الموردين… (Shift+Enter لسطر جديد)"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Ask anything about your sales, purchases or stock…"
+msgstr "اسأل أي شيء عن مبيعاتك أو مشترياتك أو مخزونك…"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_chat
+msgid "Ask the Assistant"
+msgstr "اسأل المساعد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_message__role__assistant
+msgid "Assistant"
+msgstr "المساعد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_segment__at_risk
+msgid "At Risk"
+msgstr "معرض للخطر"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_vendor_score__avg_delay
+msgid "Average lateness of late receipts."
+msgstr "متوسط تأخير الاستلامات المتأخرة."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_purchase_order_line__aisp_hist_price
+msgid ""
+"Average unit price paid for this product over the last 12 months, in this "
+"order's currency."
+msgstr "متوسط سعر الوحدة المدفوع لهذا المنتج خلال آخر 12 شهراً بعملة هذا الطلب."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_avg_interval
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_avg_interval
+msgid "Avg. Days Between Orders"
+msgstr "متوسط الأيام بين الطلبات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__avg_delay
+msgid "Avg. Delay (days)"
+msgstr "متوسط التأخير (أيام)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_vendor_grade__b
+msgid "B"
+msgstr "B"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_vendor_score__grade__b
+msgid "B - Good"
+msgstr "B - جيد"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_upsell_wizard_view_form
+msgid ""
+"Based on what other customers bought together with the products on this quotation.\n"
+"                    Tick the products to add."
+msgstr "بناءً على ما اشتراه العملاء الآخرون مع منتجات عرض السعر هذا.\n                    اختر المنتجات التي تريد إضافتها."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__vendor_id
+msgid "Best Vendor"
+msgstr "أفضل مورد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__body
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__body
+msgid "Body"
+msgstr "النص"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.actions.act_window,name:ai_sales_purchase_assistant.action_aisp_product_affinity
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_affinity
+msgid "Bought Together"
+msgstr "تُشترى معاً"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_search
+msgid "Buy Now"
+msgstr "اشترِ الآن"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Buy now"
+msgstr "اشترِ الآن"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_vendor_grade__c
+msgid "C"
+msgstr "C"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_vendor_score__grade__c
+msgid "C - Average"
+msgstr "C - متوسط"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__cache_read_tokens
+msgid "Cached Input Tokens"
+msgstr "رموز الإدخال المخزنة مؤقتاً"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_document_import_view_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__categ_id
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_search
+msgid "Category"
+msgstr "الفئة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_segment__champion
+msgid "Champion"
+msgstr "عميل مميز"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_search_aisp_customers
+msgid "Champions & Loyal"
+msgstr "المميزون والأوفياء"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_ai_log__feature__chat
+msgid "Chat"
+msgstr "محادثة"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid ""
+"Chat assistant, daily brief, e-mails, descriptions and document reading. All"
+" analytics also work without it."
+msgstr "المحادثة الذكية، الملخص اليومي، الرسائل، أوصاف المنتجات وقراءة المستندات. جميع التحليلات تعمل بدونه أيضاً."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Checking purchase prices"
+msgstr "فحص أسعار الشراء"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Checking the demand forecast"
+msgstr "مراجعة التنبؤ بالطلب"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_document_import.py:0
+msgid "Choose the vendor."
+msgstr "اختر المورد."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_churn_risk
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_churn_risk
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_sale_order__aisp_churn_risk
+msgid "Churn Risk %"
+msgstr "خطر فقد العميل %"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__source__ai
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "Claude AI"
+msgstr "Claude AI"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "Claude AI connection"
+msgstr "الاتصال بـ Claude AI"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_api_key
+msgid "Claude API Key"
+msgstr "مفتاح Claude API"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_aisp_ai_service
+msgid "Claude API Service"
+msgstr "خدمة Claude API"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_config_settings__aisp_model__claude-fable-5-2
+msgid "Claude Fable 5.2 (most capable)"
+msgstr "Claude Fable 5.2 (الأقوى)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_config_settings__aisp_model__claude-haiku-5-5
+msgid "Claude Haiku 5.5 (lowest cost)"
+msgstr "Claude Haiku 5.5 (الأقل تكلفة)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_model
+msgid "Claude Model"
+msgstr "نموذج Claude"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_config_settings__aisp_model__claude-opus-5-5
+msgid "Claude Opus 5.5 (recommended)"
+msgstr "Claude Opus 5.5 (موصى به)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_config_settings__aisp_model__claude-sonnet-5-5
+msgid "Claude Sonnet 5.5 (faster, lower cost)"
+msgstr "Claude Sonnet 5.5 (أسرع وأقل تكلفة)"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "Claude declined to answer this request. Rephrase it and try again."
+msgstr "رفض Claude الإجابة عن هذا الطلب. أعد صياغته وحاول مرة أخرى."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "Claude is connected"
+msgstr "Claude متصل"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid ""
+"Claude is not configured, so a ready-made template is shown. Add an API key in\n"
+"                    Settings &gt; AI Assistant to write it with AI."
+msgstr "لم يتم إعداد Claude، لذلك يظهر قالب جاهز. أضف مفتاح API في\n                    الإعدادات &gt; المساعد الذكي للكتابة بالذكاء الاصطناعي."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_text_wizard.py:0
+msgid "Claude is not configured. Add an API key in Settings > AI Assistant."
+msgstr "لم يتم إعداد Claude. أضف مفتاح API في الإعدادات > المساعد الذكي."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid ""
+"Claude is receiving too many requests right now. Try again in a minute."
+msgstr "يستقبل Claude طلبات كثيرة الآن. حاول بعد دقيقة."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "Claude rejected the request: %s"
+msgstr "رفض Claude الطلب: %s"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "Claude returned an answer that could not be read. Try again."
+msgstr "أعاد Claude إجابة تعذرت قراءتها. حاول مرة أخرى."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "Claude service error (%(code)s): %(msg)s"
+msgstr "خطأ في خدمة Claude (%(code)s): %(msg)s"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_upsell_wizard_view_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__company_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__company_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__company_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__company_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+msgid "Compare our vendors on price and delivery"
+msgstr "قارن موردينا في السعر والتسليم"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.purchase_order_view_form_aisp
+msgid "Compare vendor prices"
+msgstr "مقارنة أسعار الموردين"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Comparing vendors"
+msgstr "مقارنة الموردين"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__computed_at
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__computed_at
+msgid "Computed At"
+msgstr "وقت الحساب"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__confidence
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__confidence
+msgid "Confidence %"
+msgstr "الثقة %"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_config
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_ai_log__feature__test
+msgid "Connection Test"
+msgstr "اختبار الاتصال"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_res_partner
+msgid "Contact"
+msgstr "جهة الاتصال"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__conversation_id
+msgid "Conversation"
+msgstr "المحادثة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+#: model:ir.actions.act_window,name:ai_sales_purchase_assistant.action_aisp_conversation
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_conversations
+msgid "Conversations"
+msgstr "المحادثات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__cost
+msgid "Cost (USD)"
+msgstr "التكلفة (دولار)"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid ""
+"Could not reach the Claude API. Check the server's internet connection."
+msgstr "تعذر الوصول إلى Claude API. تحقق من اتصال الخادم بالإنترنت."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_cover_days
+msgid "Coverage Target (days)"
+msgstr "أيام التغطية المستهدفة"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_document_import_view_form
+msgid "Create Draft RFQ"
+msgstr "إنشاء مسودة طلب عرض سعر"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_form
+msgid "Create RFQ"
+msgstr "إنشاء طلب عرض سعر"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_list
+msgid "Create RFQs"
+msgstr "إنشاء طلبات عروض أسعار"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Created a draft RFQ"
+msgstr "تم إنشاء مسودة طلب عرض سعر"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Created a draft quotation"
+msgstr "تم إنشاء مسودة عرض سعر"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__create_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__create_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_demand_forecast__state__critical
+msgid "Critical"
+msgstr "حرج"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__currency_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__currency_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_form_aisp
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_list_aisp_customers
+msgid "Customer"
+msgstr "العميل"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_tools.py:0
+msgid "Customer %s not found."
+msgstr "العميل %s غير موجود."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/res_partner.py:0
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_form_aisp_insights
+msgid "Customer Insights"
+msgstr "تحليلات العميل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.actions.act_window,name:ai_sales_purchase_assistant.action_aisp_customer_intel
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_customer_intel
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_list_aisp_customers
+msgid "Customer Intelligence"
+msgstr "تحليل العملاء"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_sale_order__aisp_overdue_amount
+msgid "Customer Overdue"
+msgstr "متأخرات العميل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_segment
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_segment
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_sale_order__aisp_segment
+msgid "Customer Segment"
+msgstr "شريحة العميل"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Customer segments"
+msgstr "شرائح العملاء"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.actions.act_window,help:ai_sales_purchase_assistant.action_aisp_customer_intel
+msgid "Customers are segmented every night (RFM) from confirmed sales orders."
+msgstr "يتم تقسيم العملاء كل ليلة (RFM) بناءً على أوامر البيع المؤكدة."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Customers at risk"
+msgstr "عملاء معرضون للخسارة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_vendor_grade__d
+msgid "D"
+msgstr "D"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_vendor_score__grade__d
+msgid "D - Poor"
+msgstr "D - ضعيف"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_ai_log__feature__brief
+msgid "Daily Brief"
+msgstr "الملخص اليومي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__demand_std
+msgid "Daily Demand Std. Dev."
+msgstr "الانحراف المعياري للطلب اليومي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Daily brief"
+msgstr "الملخص اليومي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_demand_forecast__reorder_point
+msgid "Daily demand x lead time + safety stock."
+msgstr "الطلب اليومي × مدة التوريد + مخزون الأمان."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_dashboard
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__days_of_cover
+msgid "Days Of Cover"
+msgstr "أيام التغطية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_recency
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_recency
+msgid "Days Since Last Order"
+msgstr "أيام منذ آخر طلب"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Days left"
+msgstr "أيام متبقية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_ai_log__state__refusal
+msgid "Declined"
+msgstr "مرفوض"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_default_lead
+msgid "Default Lead Time (days)"
+msgstr "مدة التوريد الافتراضية (أيام)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_demand_forecast__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "وحدة القياس الافتراضية لجميع عمليات المخزون."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid "Delete"
+msgstr "حذف"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_form
+msgid "Demand"
+msgstr "الطلب"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "Demand forecast"
+msgstr "التنبؤ بالطلب"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__discount
+msgid "Discount %"
+msgstr "الخصم %"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_service__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_dashboard__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_tools__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_product_template__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__display_name
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_sale_order__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__file
+msgid "Document"
+msgstr "المستند"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__date_document
+msgid "Document Date"
+msgstr "تاريخ المستند"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_ai_log__feature__document
+msgid "Document Reading"
+msgstr "قراءة المستندات"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_search_aisp_customers
+msgid "Due to Order (14 days)"
+msgstr "متوقع طلبهم (14 يوماً)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__duration
+msgid "Duration (s)"
+msgstr "المدة (ثانية)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__language__en
+msgid "English"
+msgstr "الإنجليزية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__error
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_ai_log__state__error
+msgid "Error"
+msgstr "خطأ"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_ai_log_view_search
+msgid "Errors"
+msgstr "الأخطاء"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_conversation__api_messages
+msgid "Exact Messages API history, replayed unchanged on every turn."
+msgstr "سجل Messages API كما هو، يُعاد إرساله دون تغيير في كل جولة."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Expected"
+msgstr "المتوقع"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_next_order_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_next_order_date
+msgid "Expected Next Order"
+msgstr "الطلب التالي المتوقع"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__stockout_date
+msgid "Expected Stock-out"
+msgstr "النفاد المتوقع"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Expected to order soon"
+msgstr "متوقع أن يطلبوا قريباً"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__instructions
+msgid "Extra Instructions"
+msgstr "تعليمات إضافية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__feature
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_ai_log_view_search
+msgid "Feature"
+msgstr "الميزة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__fill_rate
+msgid "Fill Rate %"
+msgstr "نسبة التوريد %"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Finding products bought together"
+msgstr "البحث عن منتجات تُشترى معاً"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid ""
+"Flag purchase lines priced above the 12-month average by more than this "
+"percentage."
+msgstr "تمييز بنود الشراء التي يزيد سعرها عن متوسط آخر 12 شهراً بأكثر من هذه النسبة."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_ai_log__feature__email
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__mode__email
+msgid "Follow-up E-mail"
+msgstr "بريد متابعة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_text_wizard__instructions
+msgid "For example: mention the 5% discount until Thursday."
+msgstr "مثال: اذكر خصم 5% حتى يوم الخميس."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "Forecast & Analytics"
+msgstr "التنبؤ والتحليلات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__daily_demand
+msgid "Forecast Daily Demand"
+msgstr "الطلب اليومي المتوقع"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__qty_forecast
+msgid "Forecasted Stock"
+msgstr "المخزون المتوقع"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__tone__formal
+msgid "Formal"
+msgstr "رسمي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__tone__friendly
+msgid "Friendly"
+msgstr "ودّي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Generate with AI"
+msgstr "إنشاء بالذكاء الاصطناعي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+msgid "Good afternoon"
+msgstr "مساء الخير"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+msgid "Good evening"
+msgstr "مساء الخير"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+msgid "Good morning"
+msgstr "صباح الخير"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__grade
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_vendor_score_view_search
+msgid "Grade"
+msgstr "التقدير"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_vendor_score_view_search
+msgid "Grade C/D"
+msgstr "التقدير C/D"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_search
+msgid "Growing Demand"
+msgstr "طلب متزايد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__has_receipts
+msgid "Has Receipts"
+msgstr "لديه استلامات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard__has_suggestions
+msgid "Has Suggestions"
+msgstr "توجد اقتراحات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_demand_forecast__state__ok
+msgid "Healthy"
+msgstr "سليم"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_segment__hibernating
+msgid "Hibernating"
+msgstr "خامل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_payment_risk__high
+msgid "High"
+msgstr "مرتفع"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_config_settings__aisp_effort__high
+msgid "High (most thorough)"
+msgstr "مرتفع (الأكثر دقة)"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_search_aisp_customers
+msgid "High Churn Risk"
+msgstr "خطر فقد مرتفع"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_search_aisp_customers
+msgid "High Payment Risk"
+msgstr "مخاطر سداد مرتفعة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order_line__aisp_hist_price
+msgid "Historical Avg. Price"
+msgstr "متوسط السعر التاريخي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__weeks
+msgid "History (weeks)"
+msgstr "السجل (أسابيع)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_demand_forecast__daily_demand
+msgid "Holt (trend-aware) exponential smoothing of weekly sales, per day."
+msgstr "تمهيد أُسّي (Holt) يراعي الاتجاه للمبيعات الأسبوعية، محسوب لليوم."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_product_affinity__lift
+msgid ""
+"How much more often they are bought together than by chance (>1 = real "
+"affinity)."
+msgstr "كم مرة يُشتريان معاً أكثر من الصدفة (أكبر من 1 = ارتباط حقيقي)."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_conversation.py:0
+msgid "I stopped after %s steps. Ask me to continue if you need more."
+msgstr "توقفت بعد %s خطوات. اطلب مني المتابعة إن احتجت المزيد."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_service__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_dashboard__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_tools__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_product_template__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_sale_order__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__input_tokens
+msgid "Input Tokens"
+msgstr "رموز الإدخال"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__is_error
+msgid "Is Error"
+msgstr "خطأ"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__is_offline
+msgid "Is Offline"
+msgstr "بدون اتصال"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__language
+msgid "Language"
+msgstr "اللغة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__last_message_at
+msgid "Last Message At"
+msgstr "آخر رسالة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__write_uid
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__write_date
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__lead_days
+msgid "Lead Time (days)"
+msgstr "مدة التوريد (أيام)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__lift
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__lift
+msgid "Lift"
+msgstr "قوة الارتباط"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__line_ids
+msgid "Lines"
+msgstr "البنود"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_document_import.py:0
+msgid "Lines not matched to a product: %s"
+msgstr "بنود لم تُطابق مع منتج: %s"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Local analytics"
+msgstr "تحليلات محلية"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid "Local analytics mode: Claude AI is switched off."
+msgstr "وضع التحليل المحلي: Claude AI متوقف."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid "Local analytics mode: no Claude API key is set yet."
+msgstr "وضع التحليل المحلي: لم يتم تعيين مفتاح Claude API بعد."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid ""
+"Local analytics mode: the server is missing the Python package "
+"\"anthropic\"."
+msgstr "وضع التحليل المحلي: مكتبة Python \"anthropic\" غير مثبتة على الخادم."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_segment__lost
+msgid "Lost"
+msgstr "مفقود"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_payment_risk__low
+msgid "Low"
+msgstr "منخفض"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_config_settings__aisp_effort__low
+msgid "Low (fastest)"
+msgstr "منخفض (الأسرع)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_segment__loyal
+msgid "Loyal"
+msgstr "وفي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_document_import.py:0
+msgid "Match at least one line to a product."
+msgstr "طابق بنداً واحداً على الأقل مع منتج."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_config_settings__aisp_effort__medium
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_payment_risk__medium
+msgid "Medium"
+msgstr "متوسط"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__message_count
+msgid "Message Count"
+msgstr "عدد الرسائل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__message_ids
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_conversation_view_list
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__mode
+msgid "Mode"
+msgstr "النوع"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__model
+msgid "Model"
+msgstr "النموذج"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "Model %(model)s answered: %(answer)s"
+msgstr "أجاب النموذج %(model)s: %(answer)s"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_ai_log_view_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Monthly sales and purchases"
+msgstr "المبيعات والمشتريات الشهرية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_segment__need_attention
+msgid "Needs Attention"
+msgstr "يحتاج اهتماماً"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_segment__new
+msgid "New Customer"
+msgstr "عميل جديد"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_conversation.py:0
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid "New conversation"
+msgstr "محادثة جديدة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "No Claude API key is set. Go to Settings > AI Assistant to add one."
+msgstr "لم يتم تعيين مفتاح Claude API. اذهب إلى الإعدادات > المساعد الذكي لإضافته."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_demand_forecast__state__no_demand
+msgid "No Demand"
+msgstr "لا يوجد طلب"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_search
+msgid "No RFQ yet"
+msgstr "بدون طلب عرض سعر"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "No alerts today."
+msgstr "لا توجد تنبيهات اليوم."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "No confirmed sales this month yet."
+msgstr "لا توجد مبيعات مؤكدة هذا الشهر بعد."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid "No conversations yet."
+msgstr "لا توجد محادثات بعد."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.actions.act_window,help:ai_sales_purchase_assistant.action_aisp_customer_intel
+msgid "No customer analysis yet"
+msgstr "لا يوجد تحليل للعملاء بعد"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "No customer at high risk."
+msgstr "لا يوجد عملاء بخطر مرتفع."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.actions.act_window,help:ai_sales_purchase_assistant.action_aisp_demand_forecast
+msgid "No forecast yet"
+msgstr "لا يوجد تنبؤ بعد"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_dashboard.py:0
+msgid "No notable changes today."
+msgstr "لا توجد تغييرات مهمة اليوم."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "No repeat orders expected in the next two weeks."
+msgstr "لا يُتوقع طلبات متكررة خلال الأسبوعين القادمين."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_upsell_wizard_view_form
+msgid ""
+"No suggestions yet: there is not enough order history for these products.\n"
+"                    The analysis is refreshed every night."
+msgstr "لا توجد اقتراحات بعد: سجل الطلبات غير كافٍ لهذه المنتجات.\n                    يتم تحديث التحليل كل ليلة."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.actions.act_window,help:ai_sales_purchase_assistant.action_aisp_vendor_score
+msgid "No vendor scores yet"
+msgstr "لا توجد تقييمات للموردين بعد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_product_affinity__confidence
+msgid ""
+"Of the orders with the product, the share that also has the related product."
+msgstr "من الطلبات التي تحتوي المنتج، نسبة الطلبات التي تحتوي المنتج المرتبط أيضاً."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__related_product_id
+msgid "Often Bought With"
+msgstr "يُشترى غالباً مع"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_vendor_score_view_search
+msgid "Often Late"
+msgstr "يتأخر غالباً"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_overdue_days
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_overdue_days
+msgid "Oldest Overdue (days)"
+msgstr "أقدم تأخير (أيام)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__qty_available
+msgid "On Hand"
+msgstr "المتوفر"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_demand_forecast__qty_forecast
+msgid "On hand + incoming - outgoing."
+msgstr "المتوفر + الوارد - الصادر."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "On time"
+msgstr "في الموعد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__on_time_rate
+msgid "On-Time %"
+msgstr "الالتزام بالموعد %"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Open"
+msgstr "فتح"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Open purchase lines above average price"
+msgstr "بنود شراء مفتوحة بسعر أعلى من المتوسط"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid "Open settings"
+msgstr "فتح الإعدادات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard__order_id
+msgid "Order"
+msgstr "الطلب"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__order_count
+msgid "Orders"
+msgstr "الطلبات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_frequency
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_frequency
+msgid "Orders (12 months)"
+msgstr "الطلبات (12 شهراً)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__pair_count
+msgid "Orders Together"
+msgstr "طلبات مشتركة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_demand_forecast__state__out
+msgid "Out of Stock"
+msgstr "نفد المخزون"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__output_tokens
+msgid "Output Tokens"
+msgstr "رموز الإخراج"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_overdue_amount
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_overdue_amount
+msgid "Overdue Amount"
+msgstr "المبلغ المتأخر"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Overdue receivables"
+msgstr "ذمم مدينة متأخرة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_demand_forecast__state__overstock
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_search
+msgid "Overstock"
+msgstr "مخزون زائد"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_form_aisp
+msgid "Payment"
+msgstr "السداد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_payment_risk
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_payment_risk
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_sale_order__aisp_payment_risk
+msgid "Payment Risk"
+msgstr "مخاطر السداد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__tone__persuasive
+msgid "Persuasive"
+msgstr "مقنع"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__res_partner__aisp_segment__potential
+msgid "Potential Loyalist"
+msgstr "وفي محتمل"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__price
+msgid "Price"
+msgstr "السعر"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order_line__aisp_price_alert
+msgid "Price Alert"
+msgstr "تنبيه سعر"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_price_alert_pct
+msgid "Price Alert Threshold %"
+msgstr "حد تنبيه السعر %"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order__aisp_price_alert_count
+msgid "Price Alerts"
+msgstr "تنبيهات الأسعار"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order_line__aisp_price_deviation
+msgid "Price Deviation %"
+msgstr "انحراف السعر %"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__price_index
+msgid "Price Index"
+msgstr "مؤشر السعر"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Price alerts"
+msgstr "تنبيهات الأسعار"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+#: model:ir.model,name:ai_sales_purchase_assistant.model_product_template
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__product_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__product_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__product_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__product_id
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_product_affinity_view_search
+msgid "Product"
+msgstr "المنتج"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_tools.py:0
+msgid "Product %s cannot be purchased."
+msgstr "لا يمكن شراء المنتج %s."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_tools.py:0
+msgid "Product %s cannot be sold."
+msgstr "لا يمكن بيع المنتج %s."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_tools.py:0
+msgid "Product %s not found."
+msgstr "المنتج %s غير موجود."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_ai_log__feature__description
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__mode__description
+msgid "Product Description"
+msgstr "وصف المنتج"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__product_count
+msgid "Products Bought"
+msgstr "المنتجات المشتراة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_upsell_wizard.py:0
+msgid "Products can only be added to a quotation."
+msgstr "يمكن إضافة المنتجات إلى عرض سعر فقط."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Products to buy now"
+msgstr "منتجات يجب شراؤها الآن"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر الشراء"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "بند أمر الشراء"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_vendor_score_view_list
+msgid "Purchase orders"
+msgstr "أوامر الشراء"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "Purchase price alerts"
+msgstr "تنبيهات أسعار الشراء"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Purchases"
+msgstr "المشتريات"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Purchases this month"
+msgstr "مشتريات هذا الشهر"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_purchase
+msgid "Purchasing"
+msgstr "المشتريات"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Qty"
+msgstr "الكمية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__quantity
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_rfm
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_rfm
+msgid "RFM Score"
+msgstr "درجة RFM"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__purchase_line_id
+msgid "RFQ Line"
+msgstr "بند طلب عرض السعر"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "RFQs open ("
+msgstr "طلب عرض سعر مفتوح ("
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_document_import_view_form
+msgid "Read Document"
+msgstr "قراءة المستند"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.actions.act_window,name:ai_sales_purchase_assistant.action_aisp_document_import
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_document_import
+msgid "Read Vendor Document"
+msgstr "قراءة مستند مورد"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Reading customer segments"
+msgstr "قراءة شرائح العملاء"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_document_import_view_form
+msgid ""
+"Reading documents needs Claude. Add an API key in Settings &gt; AI "
+"Assistant."
+msgstr "قراءة المستندات تحتاج Claude. أضف مفتاح API في الإعدادات &gt; المساعد الذكي."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_document_import.py:0
+msgid ""
+"Reading documents needs Claude. Add an API key in Settings > AI Assistant."
+msgstr "قراءة المستندات تحتاج Claude. أضف مفتاح API في الإعدادات > المساعد الذكي."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Reading open documents"
+msgstr "قراءة المستندات المفتوحة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Reading purchases"
+msgstr "قراءة المشتريات"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Reading sales"
+msgstr "قراءة المبيعات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_effort
+msgid "Reasoning Effort"
+msgstr "مستوى التفكير"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Recalculate"
+msgstr "إعادة الحساب"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "Recalculate analytics now"
+msgstr "إعادة حساب التحليلات الآن"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_vendor_score__fill_rate
+msgid "Received / ordered quantity on lines whose planned date has passed."
+msgstr "الكمية المستلمة / المطلوبة للبنود التي تجاوزت تاريخها المخطط."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_vendor_score__on_time_rate
+msgid "Received quantity that arrived on or before the planned date."
+msgstr "الكمية المستلمة في التاريخ المخطط أو قبله."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_res_partner__aisp_rfm
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_res_users__aisp_rfm
+msgid "Recency / Frequency / Monetary, 1 (low) to 5 (high)."
+msgstr "الحداثة / التكرار / القيمة، من 1 (منخفض) إلى 5 (مرتفع)."
+
+#. module: ai_sales_purchase_assistant
+#: model:res.groups,comment:ai_sales_purchase_assistant.group_aisp_manager
+msgid "Recomputes analytics, sees every conversation and the AI usage log."
+msgstr "يعيد حساب التحليلات ويرى جميع المحادثات وسجل استخدام الذكاء الاصطناعي."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_demand_forecast__state__reorder
+msgid "Reorder Now"
+msgstr "أعد الطلب الآن"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__reorder_point
+msgid "Reorder Point"
+msgstr "نقطة إعادة الطلب"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_demand_forecast__target_qty
+msgid "Reorder point + daily demand x coverage days."
+msgstr "نقطة إعادة الطلب + الطلب اليومي × أيام التغطية."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_form
+msgid "Replenishment"
+msgstr "التزويد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__res_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__res_id
+msgid "Res"
+msgstr "السجل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__res_model
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__res_model
+msgid "Res Model"
+msgstr "نموذج السجل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__res_name
+msgid "Res Name"
+msgstr "اسم السجل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__return_rate
+msgid "Return Rate %"
+msgstr "نسبة المرتجعات %"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Revenue"
+msgstr "الإيراد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_monetary
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_monetary
+msgid "Revenue (12 months)"
+msgstr "الإيراد (12 شهراً)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_document_import__state__review
+msgid "Review"
+msgstr "مراجعة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_document_import.py:0
+msgid "Review Extracted Document"
+msgstr "مراجعة المستند المستخرج"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Risk"
+msgstr "الخطر"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__role
+msgid "Role"
+msgstr "الدور"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__safety_stock
+msgid "Safety Stock"
+msgstr "مخزون الأمان"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid ""
+"Safety stock = z(service level) x demand std. dev. x sqrt(lead time). Target"
+" stock = reorder point + daily demand x coverage days."
+msgstr "مخزون الأمان = z(مستوى الخدمة) × الانحراف المعياري للطلب × الجذر التربيعي لمدة التوريد. المخزون المستهدف = نقطة إعادة الطلب + الطلب اليومي × أيام التغطية."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_sales
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_history_days
+msgid "Sales History (days)"
+msgstr "سجل المبيعات (أيام)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model,name:ai_sales_purchase_assistant.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Sales and purchases, last 12 months"
+msgstr "المبيعات والمشتريات، آخر 12 شهراً"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_dashboard.py:0
+msgid "Sales are %(dir)s %(pct)s%% versus the same days last month."
+msgstr "المبيعات %(dir)s %(pct)s%% مقارنة بنفس الأيام من الشهر الماضي."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Sales by month for the last 6 months"
+msgstr "المبيعات حسب الشهر لآخر 6 أشهر"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Sales this month"
+msgstr "مبيعات هذا الشهر"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_search_aisp_customers
+msgid "Salesperson"
+msgstr "مندوب المبيعات"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid "Save as Note"
+msgstr "حفظ كملاحظة"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid "Save as Sales Description"
+msgstr "حفظ كوصف للبيع"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__score
+msgid "Score"
+msgstr "الدرجة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Scores appear after the first nightly analysis."
+msgstr "تظهر التقييمات بعد أول تحليل ليلي."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.actions.act_window,help:ai_sales_purchase_assistant.action_aisp_vendor_score
+msgid ""
+"Scores are calculated every night from the last 12 months of confirmed "
+"purchase orders and receipts."
+msgstr "تُحسب التقييمات كل ليلة من أوامر الشراء المؤكدة والاستلامات لآخر 12 شهراً."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Searching contacts"
+msgstr "البحث في جهات الاتصال"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Searching products"
+msgstr "البحث في المنتجات"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_search_aisp_customers
+msgid "Segment"
+msgstr "الشريحة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Segments appear after the first nightly analysis."
+msgstr "تظهر الشرائح بعد أول تحليل ليلي."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_forecast.py:0
+msgid "Select suggestions with a suggested quantity that have no RFQ yet."
+msgstr "اختر اقتراحات لها كمية مقترحة وليس لها طلب عرض سعر بعد."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.xml:0
+msgid "Send"
+msgstr "إرسال"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid "Send this e-mail to the customer now?"
+msgstr "إرسال هذا البريد إلى العميل الآن؟"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid "Send to Customer"
+msgstr "إرسال إلى العميل"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_service_level
+msgid "Service Level %"
+msgstr "مستوى الخدمة %"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.actions.act_window,name:ai_sales_purchase_assistant.action_aisp_settings
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_settings
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_product_affinity__support
+msgid "Share of all orders containing both products."
+msgstr "نسبة جميع الطلبات التي تحتوي على المنتجين."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+msgid "Show me the purchase price alerts and what to do about them"
+msgstr "اعرض لي تنبيهات أسعار الشراء وماذا أفعل بشأنها"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Show open quotations older than two weeks"
+msgstr "اعرض عروض الأسعار المفتوحة الأقدم من أسبوعين"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.actions.act_window,name:ai_sales_purchase_assistant.action_aisp_demand_forecast
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_forecast
+msgid "Smart Reordering"
+msgstr "إعادة الطلب الذكية"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__qty_sold
+msgid "Sold in History"
+msgstr "المباع في الفترة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__source
+msgid "Source"
+msgstr "المصدر"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__spend
+msgid "Spend (12 months)"
+msgstr "الإنفاق (12 شهراً)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__state
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__state
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__state_sequence
+msgid "State Sequence"
+msgstr "ترتيب الحالة"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_form
+msgid "Stock"
+msgstr "المخزون"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Stock levels look healthy."
+msgstr "مستويات المخزون سليمة."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_search
+msgid "Stock-out within 7 days"
+msgstr "نفاد خلال 7 أيام"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_product_affinity_view_search
+msgid "Strong (lift > 2)"
+msgstr "قوي (الارتباط > 2)"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__subject
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid "Subject"
+msgstr "الموضوع"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_ai_log__state__ok
+msgid "Success"
+msgstr "نجاح"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__suggested_qty
+msgid "Suggested Qty"
+msgstr "الكمية المقترحة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__suggested_value
+msgid "Suggested Value"
+msgstr "القيمة المقترحة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Suggested:"
+msgstr "المقترح:"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_form
+msgid "Suggestion"
+msgstr "الاقتراح"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard__line_ids
+msgid "Suggestions"
+msgstr "الاقتراحات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_product_affinity__support
+msgid "Support"
+msgstr "الدعم"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid "Tagline"
+msgstr "الشعار"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__target_qty
+msgid "Target Stock"
+msgstr "المخزون المستهدف"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__source__template
+msgid "Template"
+msgstr "قالب"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "Test connection"
+msgstr "اختبار الاتصال"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "The Claude API key was rejected. Check it in Settings > AI Assistant."
+msgstr "تم رفض مفتاح Claude API. تحقق منه في الإعدادات > المساعد الذكي."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid ""
+"The Python package 'anthropic' is not installed on the server.\n"
+"Ask the system administrator to install it (pip install anthropic) and restart Odoo."
+msgstr "مكتبة Python 'anthropic' غير مثبتة على الخادم.\nاطلب من مسؤول النظام تثبيتها (pip install anthropic) وإعادة تشغيل Odoo."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid ""
+"The Python package <code>anthropic</code> is not installed on the server.\n"
+"                                    Ask the administrator to run <code>pip install anthropic</code> and restart Odoo."
+msgstr "مكتبة Python <code>anthropic</code> غير مثبتة على الخادم.\n                                    اطلب من المسؤول تشغيل <code>pip install anthropic</code> وإعادة تشغيل Odoo."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_text_wizard.py:0
+msgid "The customer has no e-mail address."
+msgstr "لا يوجد بريد إلكتروني للعميل."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_document_import.py:0
+msgid "The file is larger than 25 MB."
+msgstr "حجم الملف أكبر من 25 ميغابايت."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.actions.act_window,help:ai_sales_purchase_assistant.action_aisp_demand_forecast
+msgid ""
+"The forecast is calculated every night from confirmed sales. Administrators can run it now from\n"
+"                the AI Dashboard or Settings."
+msgstr "يُحسب التنبؤ كل ليلة من المبيعات المؤكدة. يمكن للمدير تشغيله الآن من\n                لوحة التحكم الذكية أو الإعدادات."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "The model %s was not found. Choose another model in Settings."
+msgstr "النموذج %s غير موجود. اختر نموذجاً آخر في الإعدادات."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__price
+msgid ""
+"The sale price is managed from the product template. Click on the 'Configure"
+" Variants' button to set the extra attribute prices."
+msgstr ""
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_forecast.py:0
+msgid ""
+"These products have no vendor; add one on the product's Purchase tab:\n"
+"%s"
+msgstr "هذه المنتجات بلا مورد؛ أضف مورداً في تبويب المشتريات للمنتج:\n%s"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_ai_service.py:0
+msgid "This API key is not allowed to use the model %s."
+msgstr "هذا المفتاح غير مسموح له باستخدام النموذج %s."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_ai_log_view_search
+msgid "This Month"
+msgstr "هذا الشهر"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_upsell_wizard.py:0
+msgid "This customer bought it before (%s units)"
+msgstr "اشتراه هذا العميل سابقاً (%s وحدة)"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_upsell_wizard.py:0
+msgid "Tick the products to add."
+msgstr "اختر المنتجات التي تريد إضافتها."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_ai_log_view_list
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_conversation_view_form
+msgid "Time"
+msgstr "الوقت"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_text_wizard__tone
+msgid "Tone"
+msgstr "الأسلوب"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_message__role__tool
+msgid "Tool"
+msgstr "أداة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_message__tool_name
+msgid "Tool Name"
+msgstr "اسم الأداة"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Top 10 customers by revenue this year"
+msgstr "أفضل 10 عملاء حسب الإيراد هذا العام"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Top products this month"
+msgstr "أكثر المنتجات مبيعاً هذا الشهر"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_ai_log_view_list
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_list
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_vendor_score_view_list
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_list_aisp_customers
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_conversation.py:0
+msgid "Type a question first."
+msgstr "اكتب سؤالاً أولاً."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__unit_cost
+msgid "Unit Cost"
+msgstr "تكلفة الوحدة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__price_unit
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__unmatched_count
+msgid "Unmatched Count"
+msgstr "عدد غير المطابق"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Update"
+msgstr "تحديث"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_document_import__state__upload
+msgid "Upload"
+msgstr "رفع"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/wizard/aisp_document_import.py:0
+msgid "Upload a PDF or an image (PNG, JPG, WEBP)."
+msgstr "ارفع ملف PDF أو صورة (PNG، JPG، WEBP)."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_document_import_view_form
+msgid ""
+"Upload a vendor quotation, proforma invoice or price list (PDF or photo). Claude reads the\n"
+"                        vendor and every line, matches them to your vendors and products, and prepares a draft RFQ\n"
+"                        for you to review."
+msgstr "ارفع عرض سعر أو فاتورة مبدئية أو قائمة أسعار من المورد (PDF أو صورة). يقرأ Claude\n                        المورد وكل البنود، ويطابقها مع مورديك ومنتجاتك، ويجهز مسودة طلب عرض سعر\n                        لتراجعها."
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "Usage & cost"
+msgstr "الاستخدام والتكلفة"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_config_settings__aisp_ai_enabled
+msgid "Use Claude AI"
+msgstr "استخدام Claude AI"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid "Use template"
+msgstr "استخدام القالب"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_ai_log__user_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_conversation__user_id
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_message__role__user
+#: model:res.groups,name:ai_sales_purchase_assistant.group_aisp_user
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_ai_log_view_search
+msgid "User"
+msgstr "المستخدم"
+
+#. module: ai_sales_purchase_assistant
+#: model:res.groups,comment:ai_sales_purchase_assistant.group_aisp_user
+msgid ""
+"Uses the AI assistant, dashboard and suggestions. Data access still follows "
+"the user's Sales / Purchase / Inventory rights."
+msgstr "يستخدم المساعد الذكي ولوحة التحكم والاقتراحات. الوصول إلى البيانات يبقى حسب صلاحيات المستخدم في المبيعات والمشتريات والمخزون."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__partner_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_vendor_score__partner_id
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_demand_forecast_view_search
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_partner_view_form_aisp
+msgid "Vendor"
+msgstr "المورد"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_dashboard.py:0
+msgid ""
+"Vendor %(v)s has grade D (on-time %(ot)s%%). Consider an alternative source."
+msgstr "المورد %(v)s تقديره D (الالتزام بالموعد %(ot)s%%). فكّر في مصدر بديل."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_tools.py:0
+msgid "Vendor %s not found."
+msgstr "المورد %s غير موجود."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__product_code
+msgid "Vendor Code"
+msgstr "رمز المورد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__vendor_grade
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order__aisp_vendor_grade
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_vendor_grade
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_vendor_grade
+msgid "Vendor Grade"
+msgstr "تقدير المورد"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/purchase_order.py:0
+msgid "Vendor Prices for these Products"
+msgstr "أسعار الموردين لهذه المنتجات"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__partner_ref
+msgid "Vendor Reference"
+msgstr "مرجع المورد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_purchase_order__aisp_vendor_score
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_partner__aisp_vendor_score
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_res_users__aisp_vendor_score
+msgid "Vendor Score"
+msgstr "درجة المورد"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.actions.act_window,name:ai_sales_purchase_assistant.action_aisp_vendor_score
+#: model:ir.ui.menu,name:ai_sales_purchase_assistant.menu_aisp_vendor_score
+msgid "Vendor Scorecard"
+msgstr "تقييم الموردين"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_vendor_score__price_index
+msgid ""
+"Vendor average price / all-vendor average price for the same products. Below"
+" 1 = cheaper than the market."
+msgstr "متوسط سعر المورد / متوسط سعر جميع الموردين لنفس المنتجات. أقل من 1 = أرخص من السوق."
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import__vendor_name
+msgid "Vendor on Document"
+msgstr "المورد في المستند"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "Vendor scorecard"
+msgstr "تقييم الموردين"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields.selection,name:ai_sales_purchase_assistant.selection__aisp_text_wizard__tone__short
+msgid "Very short"
+msgstr "قصير جداً"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_demand_forecast__trend_pct
+msgid "Weekly Trend %"
+msgstr "الاتجاه الأسبوعي %"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_demand_forecast__trend_pct
+msgid "Weekly growth (+) or decline (-) of demand."
+msgstr "النمو (+) أو التراجع (-) الأسبوعي في الطلب."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+msgid "What should we buy this week?"
+msgstr "ماذا يجب أن نشتري هذا الأسبوع؟"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+msgid "Which customers are at risk and what should we offer them?"
+msgstr "من العملاء المعرضون للخسارة وماذا نعرض عليهم؟"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Which customers are at risk of churning?"
+msgstr "من العملاء المعرضون للتوقف عن الشراء؟"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Which products should we buy this week, and from which vendor?"
+msgstr "ما المنتجات التي يجب شراؤها هذا الأسبوع ومن أي مورد؟"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/chat/aisp_chat.js:0
+msgid "Which vendors are often late?"
+msgstr "أي الموردين يتأخرون غالباً؟"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.js:0
+msgid "Who are our top 10 customers this year?"
+msgstr "من هم أفضل 10 عملاء لدينا هذا العام؟"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_document_import_line__wizard_id
+#: model:ir.model.fields,field_description:ai_sales_purchase_assistant.field_aisp_upsell_wizard_line__wizard_id
+msgid "Wizard"
+msgstr "المعالج"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.product_template_form_view_aisp
+msgid "Write with AI"
+msgstr "اكتب بالذكاء الاصطناعي"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_conversation.py:0
+msgid "You can only write in your own conversations."
+msgstr "يمكنك الكتابة في محادثاتك فقط."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid ""
+"Your sales and purchasing assistant: forecasts, risks and opportunities, "
+"updated every night."
+msgstr "مساعدك في المبيعات والمشتريات: توقعات ومخاطر وفرص، تُحدّث كل ليلة."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "days since last order"
+msgstr "يوماً منذ آخر طلب"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_dashboard.py:0
+msgid "down"
+msgstr "منخفضة"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_text_wizard_view_form
+msgid "e.g. mention the 5% discount until Thursday"
+msgstr "مثال: اذكر خصم 5% حتى الخميس"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "invoices"
+msgstr "فواتير"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.aisp_document_import_view_form
+msgid ""
+"line(s) were not matched to a product.\n"
+"                        Choose the product, or leave it empty to skip the line."
+msgstr "بند (بنود) لم تُطابق مع منتج.\n                        اختر المنتج، أو اتركه فارغاً لتجاوز البند."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "orders"
+msgstr "طلبات"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/purchase_order.py:0
+msgid "product_tmpl_id"
+msgstr ""
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.res_config_settings_view_form_aisp
+msgid "sk-ant-..."
+msgstr "sk-ant-..."
+
+#. module: ai_sales_purchase_assistant
+#. odoo-python
+#: code:addons/ai_sales_purchase_assistant/models/aisp_dashboard.py:0
+msgid "up"
+msgstr "مرتفعة"
+
+#. module: ai_sales_purchase_assistant
+#: model_terms:ir.ui.view,arch_db:ai_sales_purchase_assistant.purchase_order_view_form_aisp
+msgid "vs Avg. %"
+msgstr "مقابل المتوسط %"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "vs same days last month ·"
+msgstr "مقابل نفس الأيام من الشهر الماضي ·"
+
+#. module: ai_sales_purchase_assistant
+#. odoo-javascript
+#: code:addons/ai_sales_purchase_assistant/static/src/dashboard/aisp_dashboard.xml:0
+msgid "yearly revenue"
+msgstr "إيراد سنوي"
+
+#. module: ai_sales_purchase_assistant
+#: model:ir.model.fields,help:ai_sales_purchase_assistant.field_aisp_demand_forecast__safety_stock
+msgid "z(service level) x daily std. dev. x sqrt(lead time)."
+msgstr "z(مستوى الخدمة) × الانحراف المعياري اليومي × الجذر التربيعي لمدة التوريد."

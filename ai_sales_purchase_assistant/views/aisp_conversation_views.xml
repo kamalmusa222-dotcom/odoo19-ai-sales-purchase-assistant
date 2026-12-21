@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="aisp_conversation_view_list" model="ir.ui.view">
+        <field name="name">aisp.conversation.list</field>
+        <field name="model">aisp.conversation</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="message_count" string="Messages"/>
+                <field name="last_message_at"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="aisp_conversation_view_form" model="ir.ui.view">
+        <field name="name">aisp.conversation.form</field>
+        <field name="model">aisp.conversation</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group><field name="user_id"/><field name="last_message_at"/></group>
+                        <group><field name="company_id" groups="base.group_multi_company"/></group>
+                    </group>
+                    <field name="message_ids" readonly="1">
+                        <list>
+                            <field name="create_date" string="Time"/>
+                            <field name="role"/>
+                            <field name="tool_name"/>
+                            <field name="body"/>
+                            <field name="is_error"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_aisp_conversation" model="ir.actions.act_window">
+        <field name="name">Conversations</field>
+        <field name="res_model">aisp.conversation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

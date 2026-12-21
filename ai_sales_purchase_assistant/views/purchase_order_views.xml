@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_view_form_aisp" model="ir.ui.view">
+        <field name="name">purchase.order.form.aisp</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-danger mb-0 d-flex gap-2 align-items-center" role="alert"
+                     invisible="aisp_price_alert_count == 0 or state in ('purchase', 'cancel')">
+                    <i class="fa fa-line-chart" title="Price alert"/>
+                    <field name="aisp_price_alert_count" class="fw-bold"/>
+                    <span>line(s) are priced well above the 12-month average for the product.</span>
+                    <button name="action_aisp_cheaper_vendors" type="object" class="btn btn-link p-0"
+                            string="Compare vendor prices"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='partner_ref']" position="after">
+                <field name="aisp_vendor_grade" widget="badge" invisible="not aisp_vendor_grade"
+                       decoration-success="aisp_vendor_grade == 'A'" decoration-info="aisp_vendor_grade == 'B'"
+                       decoration-warning="aisp_vendor_grade == 'C'" decoration-danger="aisp_vendor_grade == 'D'"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="aisp_price_alert" column_invisible="1"/>
+                <field name="aisp_hist_price" optional="hide" string="12m Avg."/>
+                <field name="aisp_price_deviation" optional="show" string="vs Avg. %"
+                       decoration-danger="aisp_price_alert" decoration-success="aisp_price_deviation &lt; -5"
+                       invisible="not aisp_hist_price"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

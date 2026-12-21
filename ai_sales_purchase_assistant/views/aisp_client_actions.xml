@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_aisp_dashboard" model="ir.actions.client">
+        <field name="name">AI Dashboard</field>
+        <field name="tag">ai_sales_purchase_assistant.dashboard</field>
+    </record>
+    <record id="action_aisp_chat" model="ir.actions.client">
+        <field name="name">AI Assistant</field>
+        <field name="tag">ai_sales_purchase_assistant.chat</field>
+    </record>
+</odoo>

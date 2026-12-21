@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ai_sales_purchase_assistant.Dashboard">
+        <div class="o_action o_aisp_action">
+        <Layout display="{ controlPanel: {} }">
+            <t t-set-slot="layout-buttons">
+                <button class="btn btn-primary me-2" t-on-click="() => this.ask('')">
+                    <i class="fa fa-comments me-1"/>Ask the Assistant
+                </button>
+                <button t-if="state.data and state.data.is_manager" class="btn btn-secondary me-2"
+                        t-on-click="() => this.refreshAnalytics()" t-att-disabled="state.refreshing">
+                    <i t-attf-class="fa fa-cogs me-1 #{state.refreshing ? 'fa-spin' : ''}"/>Recalculate
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => this.load()" title="Refresh">
+                    <i t-attf-class="fa fa-refresh #{state.loading ? 'fa-spin' : ''}"/>
+                </button>
+            </t>
+            <div class="o_aisp">
+                <t t-if="!state.data">
+                    <div class="o_aisp_loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"/></div>
+                </t>
+                <t t-else="">
+                    <t t-set="d" t-value="state.data"/>
+                    <t t-set="k" t-value="d.kpis"/>
+
+                    <!-- Hero -->
+                    <section class="o_aisp_hero">
+                        <div class="o_aisp_hero_text">
+                            <span class="o_aisp_eyebrow">
+                                <t t-esc="d.company"/>
+                                <span t-if="d.ai.available" class="o_aisp_pill o_aisp_pill_on"><i class="fa fa-bolt"/> Claude AI</span>
+                                <span t-else="" class="o_aisp_pill" title="Add a Claude API key in Settings to enable the AI features">
+                                    <i class="fa fa-database"/> Local analytics
+                                </span>
+                            </span>
+                            <h1><t t-esc="greeting"/>, <t t-esc="d.user"/></h1>
+                            <p>Your sales and purchasing assistant: forecasts, risks and opportunities, updated every night.</p>
+                        </div>
+                        <div class="o_aisp_ask">
+                            <label class="o_aisp_ask_box">
+                                <i class="fa fa-magic"/>
+                                <input type="text" placeholder="Ask anything about your sales, purchases or stock…"
+                                       t-model="state.question" t-on-keydown="onAskKeydown"/>
+                                <button class="btn btn-primary btn-sm" t-on-click="() => this.ask()">Ask</button>
+                            </label>
+                            <div class="o_aisp_chips">
+                                <button t-foreach="suggestions" t-as="s" t-key="s_index" class="o_aisp_chip"
+                                        t-on-click="() => this.ask(s)" t-esc="s"/>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- KPIs -->
+                    <section class="o_aisp_kpis">
+                        <button t-if="k.sales" class="o_aisp_kpi" t-on-click="() => this.open('sale.action_orders')">
+                            <span class="o_aisp_kpi_label"><i class="fa fa-line-chart"/> Sales this month</span>
+                            <span class="o_aisp_kpi_value" t-esc="money(k.sales.value)"/>
+                            <span class="o_aisp_kpi_sub">
+                                <t t-if="k.sales.change !== null">
+                                    <span t-attf-class="o_aisp_delta #{k.sales.change >= 0 ? 'o_aisp_good' : 'o_aisp_bad'}">
+                                        <i t-attf-class="fa #{k.sales.change >= 0 ? 'fa-arrow-up' : 'fa-arrow-down'}"/>
+                                        <t t-esc="Math.abs(Math.round(k.sales.change))"/>%
+                                    </span> vs same days last month ·
+                                </t>
+                                <t t-esc="k.sales.orders"/> orders
+                            </span>
+                        </button>
+                        <button t-if="k.purchases" class="o_aisp_kpi" t-on-click="() => this.open('purchase.purchase_form_action')">
+                            <span class="o_aisp_kpi_label"><i class="fa fa-shopping-cart"/> Purchases this month</span>
+                            <span class="o_aisp_kpi_value" t-esc="money(k.purchases.value)"/>
+                            <span class="o_aisp_kpi_sub"><t t-esc="k.purchases.rfq_count"/> RFQs open (<t t-esc="money(k.purchases.rfq_value)"/>)</span>
+                        </button>
+                        <button t-if="k.reorder" t-attf-class="o_aisp_kpi #{k.reorder.count ? 'o_aisp_kpi_alert' : ''}"
+                                t-on-click="() => this.open('ai_sales_purchase_assistant.action_aisp_demand_forecast')">
+                            <span class="o_aisp_kpi_label"><i class="fa fa-cubes"/> Products to buy now</span>
+                            <span class="o_aisp_kpi_value" t-esc="k.reorder.count"/>
+                            <span class="o_aisp_kpi_sub">Suggested: <t t-esc="money(k.reorder.value)"/></span>
+                        </button>
+                        <button t-if="k.at_risk" t-attf-class="o_aisp_kpi #{k.at_risk.count ? 'o_aisp_kpi_warn' : ''}"
+                                t-on-click="() => this.open('ai_sales_purchase_assistant.action_aisp_customer_intel', {additionalContext: {search_default_high_churn: 1, search_default_group_segment: 0}})">
+                            <span class="o_aisp_kpi_label"><i class="fa fa-user-times"/> Customers at risk</span>
+                            <span class="o_aisp_kpi_value" t-esc="k.at_risk.count"/>
+                            <span class="o_aisp_kpi_sub"><t t-esc="money(k.at_risk.value)"/> yearly revenue</span>
+                        </button>
+                        <button t-if="k.price_alerts" t-attf-class="o_aisp_kpi #{k.price_alerts.count ? 'o_aisp_kpi_warn' : ''}"
+                                t-on-click="() => this.ask(priceAlertQuestion)">
+                            <span class="o_aisp_kpi_label"><i class="fa fa-tags"/> Price alerts</span>
+                            <span class="o_aisp_kpi_value" t-esc="k.price_alerts.count"/>
+                            <span class="o_aisp_kpi_sub">Open purchase lines above average price</span>
+                        </button>
+                        <button t-if="k.overdue" class="o_aisp_kpi" t-on-click="() => this.open('account.action_move_out_invoice_type')">
+                            <span class="o_aisp_kpi_label"><i class="fa fa-clock-o"/> Overdue receivables</span>
+                            <span class="o_aisp_kpi_value" t-esc="money(k.overdue.value)"/>
+                            <span class="o_aisp_kpi_sub"><t t-esc="k.overdue.count"/> invoices</span>
+                        </button>
+                    </section>
+
+                    <div class="o_aisp_grid">
+                        <!-- AI brief + insights -->
+                        <section class="o_aisp_card o_aisp_span2">
+                            <header>
+                                <h3><i class="fa fa-magic"/> Daily brief</h3>
+                                <button class="btn btn-sm btn-primary" t-on-click="() => this.generateBrief()"
+                                        t-att-disabled="state.briefLoading">
+                                    <i t-attf-class="fa #{state.briefLoading ? 'fa-circle-o-notch fa-spin' : 'fa-refresh'} me-1"/>
+                                    <t t-if="d.ai.available">Generate with AI</t><t t-else="">Update</t>
+                                </button>
+                            </header>
+                            <div t-if="brief" class="o_aisp_brief">
+                                <t t-out="brief.html"/>
+                                <small class="text-muted">
+                                    <t t-esc="brief.source === 'ai' ? 'Claude' : 'Local analytics'"/> · <t t-esc="brief.date"/>
+                                </small>
+                            </div>
+                            <ul class="o_aisp_insights">
+                                <li t-foreach="d.insights" t-as="i" t-key="i_index" t-attf-class="o_aisp_ins_#{i.type}">
+                                    <i t-attf-class="fa #{i.type === 'up' ? 'fa-arrow-up' : i.type === 'down' ? 'fa-arrow-down' : i.type === 'danger' ? 'fa-exclamation-circle' : i.type === 'warn' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"/>
+                                    <span t-esc="i.text"/>
+                                </li>
+                                <li t-if="!d.insights.length" class="o_aisp_ins_info">
+                                    <i class="fa fa-check"/><span>No alerts today.</span>
+                                </li>
+                            </ul>
+                        </section>
+
+                        <!-- 12 months chart -->
+                        <section class="o_aisp_card o_aisp_span2 o_aisp_chart">
+                            <header>
+                                <h3>Sales and purchases, last 12 months</h3>
+                                <div class="o_aisp_legend">
+                                    <span t-if="d.can_sale"><i class="o_aisp_sw o_aisp_s1"/>Sales</span>
+                                    <span t-if="d.can_purchase"><i class="o_aisp_sw o_aisp_s2"/>Purchases</span>
+                                </div>
+                            </header>
+                            <div class="o_aisp_bars" role="img" aria-label="Monthly sales and purchases">
+                                <div t-foreach="d.charts.months" t-as="m" t-key="m.label" class="o_aisp_bar_group"
+                                     t-on-mouseenter="(ev) => this.monthTip(ev, m)" t-on-mouseleave="hideTip">
+                                    <div class="o_aisp_bar_pair">
+                                        <span t-if="d.can_sale" class="o_aisp_bar o_aisp_s1" t-att-style="barHeight(m.sales)"/>
+                                        <span t-if="d.can_purchase" class="o_aisp_bar o_aisp_s2" t-att-style="barHeight(m.purchases)"/>
+                                    </div>
+                                    <span class="o_aisp_bar_label" t-esc="m.label.slice(5)"/>
+                                </div>
+                            </div>
+                            <div t-if="state.hover" class="o_aisp_tip" t-att-style="state.hover.style">
+                                <div t-foreach="state.hover.lines" t-as="line" t-key="line_index" t-esc="line"/>
+                            </div>
+                        </section>
+
+                        <!-- Top products -->
+                        <section t-if="d.can_sale" class="o_aisp_card">
+                            <header><h3>Top products this month</h3></header>
+                            <div t-if="d.charts.top_products.length" class="o_aisp_hbars">
+                                <div t-foreach="d.charts.top_products" t-as="p" t-key="p_index" class="o_aisp_hbar_row"
+                                     t-att-title="p.label + ': ' + money(p.value)">
+                                    <span class="o_aisp_hbar_label" t-esc="p.label"/>
+                                    <span class="o_aisp_hbar_track"><span class="o_aisp_hbar o_aisp_s1" t-att-style="hBar(p.value, d.charts.top_products)"/></span>
+                                    <span class="o_aisp_hbar_value" t-esc="compact(p.value)"/>
+                                </div>
+                            </div>
+                            <p t-else="" class="o_aisp_empty">No confirmed sales this month yet.</p>
+                        </section>
+
+                        <!-- Segments -->
+                        <section t-if="d.can_sale" class="o_aisp_card">
+                            <header>
+                                <h3>Customer segments</h3>
+                                <a href="#" t-on-click.prevent="() => this.open('ai_sales_purchase_assistant.action_aisp_customer_intel')">Open</a>
+                            </header>
+                            <div t-if="d.charts.segments.length" class="o_aisp_hbars">
+                                <div t-foreach="d.charts.segments" t-as="s" t-key="s.code" class="o_aisp_hbar_row"
+                                     t-att-title="s.label + ': ' + s.value">
+                                    <span class="o_aisp_hbar_label" t-esc="s.label"/>
+                                    <span class="o_aisp_hbar_track"><span class="o_aisp_hbar o_aisp_s1" t-att-style="hBar(s.value, d.charts.segments)"/></span>
+                                    <span class="o_aisp_hbar_value" t-esc="s.value"/>
+                                </div>
+                            </div>
+                            <p t-else="" class="o_aisp_empty">Segments appear after the first nightly analysis.</p>
+                        </section>
+
+                        <!-- Reorder list -->
+                        <section t-if="d.lists.reorder" class="o_aisp_card">
+                            <header>
+                                <h3><i class="fa fa-cubes"/> Buy now</h3>
+                                <a href="#" t-on-click.prevent="() => this.open('ai_sales_purchase_assistant.action_aisp_demand_forecast')">All</a>
+                            </header>
+                            <table t-if="d.lists.reorder.length" class="o_aisp_table">
+                                <thead><tr><th>Product</th><th>Days left</th><th>Qty</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="d.lists.reorder" t-as="r" t-key="r.id"
+                                        t-on-click="() => this.openRecord('aisp.demand.forecast', r.id)">
+                                        <td>
+                                            <span t-attf-class="o_aisp_dot o_aisp_st_#{r.state}"/>
+                                            <t t-esc="r.product"/>
+                                            <small t-if="r.vendor" class="d-block text-muted" t-esc="r.vendor"/>
+                                        </td>
+                                        <td t-esc="r.cover >= 9999 ? '—' : r.cover"/>
+                                        <td class="fw-bold" t-esc="r.qty"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p t-else="" class="o_aisp_empty">Stock levels look healthy.</p>
+                        </section>
+
+                        <!-- At-risk customers -->
+                        <section t-if="d.lists.at_risk" class="o_aisp_card">
+                            <header><h3><i class="fa fa-user-times"/> Customers at risk</h3></header>
+                            <table t-if="d.lists.at_risk.length" class="o_aisp_table">
+                                <thead><tr><th>Customer</th><th>Risk</th><th>Revenue</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="d.lists.at_risk" t-as="c" t-key="c.id"
+                                        t-on-click="() => this.openRecord('res.partner', c.id)">
+                                        <td><t t-esc="c.name"/><small class="d-block text-muted"><t t-esc="c.days"/> days since last order</small></td>
+                                        <td><span class="o_aisp_badge o_aisp_badge_warn"><t t-esc="c.risk"/>%</span></td>
+                                        <td t-esc="compact(c.revenue)"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p t-else="" class="o_aisp_empty">No customer at high risk.</p>
+                        </section>
+
+                        <!-- Vendors -->
+                        <section t-if="d.lists.vendors" class="o_aisp_card">
+                            <header>
+                                <h3><i class="fa fa-truck"/> Vendor scorecard</h3>
+                                <a href="#" t-on-click.prevent="() => this.open('ai_sales_purchase_assistant.action_aisp_vendor_score')">All</a>
+                            </header>
+                            <table t-if="d.lists.vendors.length" class="o_aisp_table">
+                                <thead><tr><th>Vendor</th><th>Grade</th><th>On time</th><th>Price</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="d.lists.vendors" t-as="v" t-key="v.id"
+                                        t-on-click="() => this.openRecord('res.partner', v.id)">
+                                        <td t-esc="v.name"/>
+                                        <td><span t-attf-class="o_aisp_badge o_aisp_grade_#{v.grade}" t-esc="v.grade"/> <small t-esc="v.score"/></td>
+                                        <td><t t-esc="v.on_time"/>%</td>
+                                        <td t-attf-class="#{v.price_index > 1.05 ? 'o_aisp_bad' : v.price_index &lt; 0.97 ? 'o_aisp_good' : ''}"
+                                            t-esc="v.price_index.toFixed(2)"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p t-else="" class="o_aisp_empty">Scores appear after the first nightly analysis.</p>
+                        </section>
+
+                        <!-- Due to order -->
+                        <section t-if="d.lists.due_to_order" class="o_aisp_card">
+                            <header><h3><i class="fa fa-calendar-check-o"/> Expected to order soon</h3></header>
+                            <table t-if="d.lists.due_to_order.length" class="o_aisp_table">
+                                <thead><tr><th>Customer</th><th>Expected</th></tr></thead>
+                                <tbody>
+                                    <tr t-foreach="d.lists.due_to_order" t-as="c" t-key="c.id"
+                                        t-on-click="() => this.openRecord('res.partner', c.id)">
+                                        <td t-esc="c.name"/>
+                                        <td t-esc="c.date"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p t-else="" class="o_aisp_empty">No repeat orders expected in the next two weeks.</p>
+                        </section>
+                    </div>
+                    <p t-if="k.computed_at" class="o_aisp_footnote">Analytics computed on <t t-esc="k.computed_at"/></p>
+                </t>
+            </div>
+        </Layout>
+        </div>
+    </t>
+</templates>
